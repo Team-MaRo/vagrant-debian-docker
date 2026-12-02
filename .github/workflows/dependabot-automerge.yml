@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
 
     # Checking the actor will prevent your Action run failing on non-Dependabot PRs
-    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'D3strukt0r/vagrant-debian-docker'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'Team-MaRo/vagrant-debian-docker'
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Fetch Dependabot metadata 🔍
         uses: dependabot/fetch-metadata@v3
