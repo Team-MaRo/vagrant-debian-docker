@@ -134,7 +134,7 @@ no secrets are required. Run the same checks locally:
 ```shell
 packer fmt -check -recursive src/
 packer validate src/
-shellcheck bin/*.sh src/*.sh .github/scripts/*.sh
+shellcheck bin/*.sh src/*.sh
 ```
 
 ### Publish

@@ -1,7 +1,7 @@
 {
   // Lint/format tooling for this repo so you don't need Ruby on the host:
   //   * RuboCop  -> the Vagrantfiles (src/Vagrantfile, test/Vagrantfile)
-  //   * ShellCheck -> the shell scripts (bin/*.sh, src/*.sh, .github/scripts/*.sh)
+  //   * ShellCheck -> the shell scripts (bin/*.sh, src/*.sh)
   //
   // NOTE: this container is only for editing/linting. The box itself is still
   // built on the host — VirtualBox cannot run inside a container.

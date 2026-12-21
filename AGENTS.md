@@ -49,7 +49,7 @@ Packer + Vagrant on the host. On Windows, run the scripts from **Git Bash**
   then injects `src/Vagrantfile` into `build/package.box`.
 - **Test:** `cd test && vagrant box add --force debian-docker-local ../build/package.box && vagrant up && vagrant ssh`
 - **Lint (same as CI):** `packer fmt -check -recursive src/` · `packer validate src/` ·
-  `shellcheck bin/*.sh src/*.sh .github/scripts/*.sh` · `bundle exec rubocop`
+  `shellcheck bin/*.sh src/*.sh` · `bundle exec rubocop`
   (RuboCop lints the Vagrantfiles; needs Ruby + the tooling Gemfile).
 - **Publish:** `./bin/publish.sh <version>` — version defaults to the current git
   tag. Wraps `vagrant cloud publish`. **Auth (HCP Vagrant Registry):** the box's
@@ -119,7 +119,7 @@ and pin it; see README "pin to a patched fork"):
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 - CI (`.github/workflows/ci.yml`) lints only — packer fmt/validate, ShellCheck, and
   RuboCop (via `ruby/setup-ruby` + the Gemfile) — using a non-failing-checks pattern:
-  each check is `continue-on-error` and wrapped in `.github/scripts/summarize-step.sh`
+  each check is `continue-on-error` and wrapped in the shared `summarize-step.sh`
   (streams output to the job summary); a trailing gate re-derives the job's pass/fail.
   `.rubocop.yml` sets `inherit_mode: merge` on `Exclude` so RuboCop keeps its default
   excludes (vendor/, …) — otherwise CI's bundler-cached `vendor/bundle` gets linted.
